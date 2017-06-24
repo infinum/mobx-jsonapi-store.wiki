@@ -7,7 +7,7 @@
   * [Configuring the store](Configuring-the-store)
   * [Using the store](Using-the-store)
   * [Using the network methods](Using-the-network)
-  * [JSON API Spec](JSON-API-Spec)
+* [JSON API Spec](JSON-API-Spec)
 * [API reference](API-reference)
   * [config](config)
   * [Store](Store)
