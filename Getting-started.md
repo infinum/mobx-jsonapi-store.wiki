@@ -7,3 +7,4 @@ The main idea behind the library is to have one instance of the store that conta
 * [Configuring the store](Configuring-the-store)
 * [Using the store](Using-the-store)
 * [Using the network methods](Using-the-network)
+* [JSON API Spec](JSON-API-Spec)
