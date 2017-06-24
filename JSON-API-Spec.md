@@ -96,6 +96,7 @@ Based on the official v1.0 [specification](http://jsonapi.org/format/), all the 
 
 ## [Updating Relationships](http://jsonapi.org/format/#crud-updating-relationships)
 * Direct update of relationships is supported with the [`saveRelationship`](Record#saverelationship) method
+* **Tip:** If you want to add a new relationship, use [`assignRef`](Record#assignref)
 
 ## [Deleting Resources](http://jsonapi.org/format/#crud-deleting)
 * The resource can be deleted with the [`remove`](Record#remove) method on the record
