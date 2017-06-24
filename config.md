@@ -1,0 +1,72 @@
+The library is exposing a config for some networking related options:
+
+# baseUrl
+The base URL used for the networking. By default, this is `"/"`, but can be changed to something like `"https://example.com/api/"`
+
+```javascript
+import {config} from 'mobx-jsonapi-store';
+
+config.baseUrl = 'https://example.com/api/';
+
+// Ready for some API calls
+```
+
+# fetchReference
+If you want to use the [fetch API](https://developer.mozilla.org/en-US/docs/Web/API/WindowOrWorkerGlobalScope/fetch), but need to use a different implementation, like [`isomorphic-fetch`](https://www.npmjs.com/package/isomorphic-fetch), you can set the new reference here.
+
+```javascript
+import {config} from 'mobx-jsonapi-store';
+import fetch from 'isomorphic-fetch';
+
+config.fetchReference = fetch;
+
+// Ready for some API calls
+```
+
+# defaultHeaders
+If needed, you can set the default headers that will be sent in every API call. The default headers are `{'content-type': 'application/vnd.api+json'}`
+
+```javascript
+import {config} from 'mobx-jsonapi-store';
+
+config.defaultHeaders = {
+  'content-type': 'application/json',
+  'user-agent': 'MyAwesomeApp/1.0',
+};
+
+// Ready for some API calls
+```
+
+# baseFetch
+
+If you want to use something other than the fetch API (e.g. jQuery, superagent, axios or anything else), you'll need to override the `baseFetch` method.
+
+```typescript
+baseFetch(
+  method: string,
+  url: string,
+  body?: object,
+  requestHeaders?: IHeaders,
+): Promise<IRawResponse>
+```
+
+The function will receive a request method, request url, a body object and request headers (key/value object), and it needs to return a promise that resolves to [a raw response object](Interfaces#irawresponse) - a JSON API valid response with some additional properties:
+* `status` - HTTP status
+* `requestHeaders` - the same object that was received by the function
+* `headers` - A [Headers](https://developer.mozilla.org/en-US/docs/Web/API/Headers) object received from the server
+
+# storeFetch
+
+If you need something network specific, but you need to rely on something from the store, you should override the `storeFetch` function
+
+```typescript
+storeFetch({
+  url,
+  options,
+  data,
+  method = 'GET',
+  store,
+}): Promise<LibResponse> {
+```
+
+The function receives an object with options and it returns a Promise that resolves to a [`Response`](Response) instance. The basic implementation of the function is just calling the [`baseFetch`](#basefetch) function and creating a new [`Response`](Response) instance from the resolved value.
