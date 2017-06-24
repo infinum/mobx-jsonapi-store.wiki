@@ -1,7 +1,3 @@
-**This page is still work in progress. For now, it only contains references for the features exposed by the mobx-collection-store.**
-
-***
-
 # constructor
 ```typescript
 constructor(data?: Array<object>);
@@ -13,6 +9,51 @@ The `length` property contains a total number of models in the store instance.
 
 # static types
 The static `types` property should be an array of all custom model classes. More info in the "[Configuring the store](Configuring-the-store)" guide.
+
+# static cache
+Defines if the `fetch` and `fetchAll` methods should cache their results. The default value is `true`.
+
+# sync
+```typescript
+sync(body: JsonApi.IResponse): IModel|Array<IModel>
+```
+
+A method that sync the API response to the store - it creates the models and relationships. If the relationships aren't defined on custom records, it will create dynamic references. The returned value is a record or an array of records that were in the `data` section of the JSON API response.
+
+# fetch
+```typescript
+fetch(type: string, id: number|string, force?: boolean, options?: IRequestOptions): Promise<Response>
+```
+
+A method used to fetch a specific record. The method requires a record type and id. Optional parameters are:
+* `force` - should we force a network request instead of potentially using an already cached response
+* `options` - an request object containing custom headers, options for pagination, sorting, included models or sparse fields
+
+The return value is a promise that will resolve to a [`Response`](Response) object.
+
+# fetchAll
+```typescript
+fetchAll(type: string, force?: boolean, options?: IRequestOptions): Promise<Response>
+```
+A method used to fetch records of a specific type. The method requires a record type. Optional parameters are:
+* `force` - should we force a network request instead of potentially using an already cached response
+* `options` - an request object containing custom headers, options for pagination, sorting, included models or sparse fields
+
+The return value is a promise that will resolve to a [`Response`](Response) object.
+
+# request
+```typescript
+request(url: string, method: string = 'GET', data?: object, options?: IRequestOptions): Promise<Response>
+```
+
+A method for doing API calls that pass trough the whole library network layer an in the end resolve to a [`Response`](Response) object. 
+
+# destroy
+```typescript
+destroy(type: string, id: number|string, options?: IRequestOptions): Promise<boolean>
+```
+
+A method for removing a record from the store and API. It will resolve to true if removal was successful or reject with an error.
 
 # add
 ```typescript
