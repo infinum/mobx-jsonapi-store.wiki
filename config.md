@@ -55,6 +55,8 @@ The function will receive a request method, request url, a body object and reque
 * `requestHeaders` - the same object that was received by the function
 * `headers` - A [Headers](https://developer.mozilla.org/en-US/docs/Web/API/Headers) object received from the server
 
+Depending on your `baseFetch` implementation, you might not need the `baseUrl`, `fetchReference` and `defaultHeaders` properties since they're consumed by the default `baseFetch` implementation.
+
 # storeFetch
 
 If you need something network specific, but you need to rely on something from the store, you should override the `storeFetch` function
