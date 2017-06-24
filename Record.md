@@ -1,7 +1,3 @@
-**This page is still work in progress. For now, it only contains references for the features exposed by the mobx-collection-store.**
-
-***
-
 # static typeAttribute
 The attribute that will be used as a model type identifier when serialising and deserialising the data. The default value is `"type"`.
 
