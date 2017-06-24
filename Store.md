@@ -1,5 +1,7 @@
 **This page is still work in progress. For now, it only contains references for the features exposed by the mobx-collection-store.**
 
+***
+
 # constructor
 ```typescript
 constructor(data?: Array<object>);
