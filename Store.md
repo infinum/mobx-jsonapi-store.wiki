@@ -4,13 +4,13 @@
 ```typescript
 constructor(data?: Array<object>);
 ```
-The collection constructor can receive an previously serialised collection store
+The collection constructor can receive an previously serialised store
 
 # length
-The `length` property contains a total number of models in the collection instance.
+The `length` property contains a total number of models in the store instance.
 
 # static types
-The static `types` property should be an array of all custom model classes. More info in the "[Configuring the collection](Configuring-the-collection)" guide.
+The static `types` property should be an array of all custom model classes. More info in the "[Configuring the store](Configuring-the-store)" guide.
 
 # add
 ```typescript
@@ -20,7 +20,7 @@ add<T>(model: Array<any>, type?: IType): Array<T>
 add<T>(model: object, type?: IType): T
 ```
 
-The `add` method can receive an model instance (or an array of instances) or a plain JS object (or an array of them) and the model type. More details in the "[Using the collection](Using-the-collection#adding-models)" guide.
+The `add` method can receive an model instance (or an array of instances) or a plain JS object (or an array of them) and the model type. More details in the "[Using the store](Using-the-store#adding-models)" guide.
 
 # find
 ```typescript
@@ -48,18 +48,18 @@ The `remove` method will remove the exact model (if the `id` parameter is provid
 removeAll<T>(type: IType): Array<T>
 ```
 
-The `removeAll` method will remode all models of the given type from the collection, and it will return the list of removed model instances.
+The `removeAll` method will remode all models of the given type from the store, and it will return the list of removed model instances.
 
 # reset
 ```typescript
 reset(): void
 ```
 
-The `reset` method will remove all models from the collection.
+The `reset` method will remove all models from the store.
 
 # toJS
 ```typescript
 toJS(): Array<IDictionary>
 ```
 
-The `toJS` method will return the serialised version of the collection. Since this is a plain JS object (actually, an array of objects), it can be transformed to a string and sent trough network or saved to localStorage and be reinitialised later.
+The `toJS` method will return the serialised version of the store. Since this is a plain JS object (actually, an array of objects), it can be transformed to a string and sent trough network or saved to localStorage and be reinitialised later.
