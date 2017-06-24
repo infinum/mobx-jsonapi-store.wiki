@@ -63,11 +63,11 @@ mobx-jsonapi-store is [100% compatible with the JSON API v1.0 spec](JSON-API-Spe
 
 ## License
 
-The [MIT License](https://github.com/infinum/mobx-collection-store/blob/master/LICENSE)
+The [MIT License](https://github.com/infinum/mobx-jsonapi-store/blob/master/LICENSE)
 
 ## Credits
 
-mobx-collection-store is maintained and sponsored by
+mobx-jsonapi-store is maintained and sponsored by
 [Infinum](http://www.infinum.co).
 
 <img src="https://infinum.co/infinum.png" width="264">
