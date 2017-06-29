@@ -10,7 +10,7 @@ const store = new Store();
 // Note: In normal usage, you should also have some error handling
 async function getAllUsers() {
   const users = [];
-  let response = await store.findAll('user'); // GET https://example.com/user
+  let response = await store.fetchAll('user'); // GET https://example.com/user
   users.push(...response.data);
   while (response.next) {
     response = await response.next;
