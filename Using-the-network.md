@@ -1,3 +1,48 @@
+# `fetch` example
+
+```typescript
+import {config, Store, Record} from 'mobx-jsonapi-store';
+config.baseUrl = 'https://example.com/';
+const store = new Store();
+
+store.fetch('event', 1) // This will make a GET request to https://example.com/event/1
+  .then((response) => {
+    const event = response.data;
+    console.log(event.id); // 1
+  });
+```
+
+# `fetchAll` example
+
+```typescript
+import {config, Store, Record} from 'mobx-jsonapi-store';
+config.baseUrl = 'https://example.com/';
+const store = new Store();
+
+store.fetchAll('event') // This will make a GET request to https://example.com/event
+  .then((response) => {
+    const events = response.data;
+    console.log(events.length); // e.g. 5
+    console.log(events[0].id); // e.g. 1
+  });
+```
+
+# `request` example
+
+The [`request`](Store#request) method can be used if something (url, method, etc.) is not standard:
+
+```typescript
+import {config, Store, Record} from 'mobx-jsonapi-store';
+config.baseUrl = 'https://example.com/';
+const store = new Store();
+
+store.request('event/1/like', 'POST') // This will make a POST request to https://example.com/event/1/like
+  .then((response) => {
+    // The expected response of the API call is still a valid JSON API response
+    const event = response.data;
+  });
+```
+
 # Pagination example
 
 ```typescript
