@@ -140,7 +140,7 @@ preprocess(rawData?: object): object
 
 Helper method used to transform the input object before creating the model instance. This can be used to either rename properties (e.g. from snake case to camel case) or any other change. The default method will return the object as is.
 
-# snapshot
+## snapshot
 A current plain JS value of the record. The value is always immutable - a new instance is created on every change. The property is a computed property, so it can be observed using MobX.
 
 ## assign
@@ -173,14 +173,14 @@ toJS(): IDictionary
 
 Method that returns a serialised version of the model instance. A new model instance can be created from this value.
 
-# patchListen
+## patchListen
 ```typescript
 patchListen(listener: (data: IPatch, model: IModel) => void): () => void
 ```
 
 Add a listener for changes on the record. The listener function will be called with an [IPatch](Interfaces#ipatch) object
 
-# applyPatch
+## applyPatch
 ```typescript
 applyPatch(patch: IPatch): void;
 ```
