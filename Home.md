@@ -49,6 +49,8 @@ The main idea behind the library is to have one instance of the store that conta
 * [Configuring the store](Configuring-the-store)
 * [Using the store](Using-the-store)
 * [Using the network methods](Using-the-network)
+* [Persisting data locally](Persisting-data-locally)
+* [Redux DevTools](Redux-DevTools)
 
 # JSON API Spec
 mobx-jsonapi-store is [100% compatible with the JSON API v1.0 spec](JSON-API-Spec)
