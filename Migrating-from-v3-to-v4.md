@@ -1,0 +1,15 @@
+The version 4 has three breaking changes:
+
+# Removed record `baseUrl`
+
+The record `baseUrl` property was removed in favour of the [`endpoint`](Record#endpoint) property. It behaves in the same way (if not set, it will default to the record type). As an additional feature, endpoint can be a function that will be called just before a network request.
+
+# Failing network requests will always throw with a [`Response`](Response) object
+
+In v3, some of the network request would throw with n Error object, and other would resolve with a [`Response`](Response) object with the `error` property.
+
+In v4, all network requests that failed (either because of network errors or JSON API errors) will throw with the [`Response`](Response) object with the `error` property. Depending on the error, the property will contain the `Error` object or an [`JSON API error`](Interfaces#ierror) object / array of objects.
+
+# Record `type` not exposed as a regular record property anymore (WIP)
+
+JSON API spec doesn't prevent a `type` property inside of `attributes` or `relationships` and therefore a collision could happen. In v4, the record type will be available as a [`getRecordType()`](Record#getrecordtype) method
