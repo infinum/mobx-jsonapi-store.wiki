@@ -1,5 +1,11 @@
 Based on the official v1.0 [specification](http://jsonapi.org/format/), all the features should be implemented. If something is missing or not behaving correctly, feel free to [open an issue](https://github.com/infinum/mobx-jsonapi-store/issues/new).
 
+# v3 limitations
+
+The limitations are adressed in the [v4 beta](Migrating-from-v3-to-v4):
+* `attributes` shouldn't contain a `type` or `id` if they're different from the record type or id
+* If a local record is referenced in another record, then persisted on the server (id changed), the reference will be lost
+
 # [Content Negotiation](http://jsonapi.org/format/#content-negotiation)
 
 ## [Client Responsibilities](http://jsonapi.org/format/#content-negotiation-clients)
