@@ -1,4 +1,4 @@
-The version 4 has three breaking changes:
+The version 4 has four breaking changes:
 
 # Removed record `baseUrl`
 
@@ -15,3 +15,7 @@ In v4, all network requests that failed (either because of network errors or JSO
 JSON API spec doesn't prevent a `type` or `id` property inside of `attributes` or `relationships` and therefore a collision could happen. In v4, the record type and id will be available as [`getRecordType()`](Record#getrecordtype) and [`getRecordId()`](Record#getrecordid) methods.
 
 When creating a record, the second argument can be either the record type or an object with `type` and `id` properties.
+
+# Updated minimal dependencies
+
+MobX is still a peer dependency, but version 3 is the minimal requirement. `mobx-collection-store` is now a regular dependency and the minimal required version is 2.
