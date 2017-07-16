@@ -2,7 +2,7 @@ The version 4 has three breaking changes:
 
 # Removed record `baseUrl`
 
-The record `baseUrl` property was removed in favour of the [`endpoint`](Record#endpoint) property. It behaves in the same way (if not set, it will default to the record type). As an additional feature, endpoint can be a function that will be called just before a network request.
+The record `baseUrl` property was removed in favour of the [`endpoint`](Record#endpoint) property. It behaves in the same way (if not set, it will default to the record type). As an additional feature, endpoint can be a function that will be called before each network request.
 
 # Failing network requests will always throw with a [`Response`](Response) object
 
