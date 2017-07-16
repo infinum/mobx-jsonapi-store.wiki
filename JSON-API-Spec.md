@@ -2,9 +2,13 @@ Based on the official v1.0 [specification](http://jsonapi.org/format/), all the 
 
 # v3 limitations
 
-The limitations are adressed in the [v4 beta](Migrating-from-v3-to-v4):
+The following limitations are adressed in the [v4 beta](Migrating-from-v3-to-v4):
 * `attributes` shouldn't contain a `type` or `id` if they're different from the record type or id
 * If a local record is referenced in another record, then persisted on the server (id changed), the reference will be lost
+
+Not adressed limitations:
+* `attributes` and `relationships` shouldn't use same properties
+* Possible collisions if `attributes` or `relationships` contain properties already used for internal [Record](Record) needs
 
 # [Content Negotiation](http://jsonapi.org/format/#content-negotiation)
 
