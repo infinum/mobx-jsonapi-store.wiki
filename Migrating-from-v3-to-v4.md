@@ -1,4 +1,4 @@
-The version 4 has four breaking changes:
+The version 4 has five breaking changes:
 
 # Removed record `baseUrl`
 
@@ -6,7 +6,7 @@ The record `baseUrl` property was removed in favour of the [`endpoint`](Record#e
 
 # Failing network requests will always throw with a [`Response`](Response) object
 
-In v3, some of the network request would throw with n Error object, and other would resolve with a [`Response`](Response) object with the `error` property.
+In v3, some of the network request would throw with an Error object, and other would resolve with a [`Response`](Response) object with the `error` property.
 
 In v4, all network requests that failed (either because of network errors or JSON API errors) will throw with the [`Response`](Response) object with the `error` property. Depending on the error, the property will contain the `Error` object or an [`JSON API error`](Interfaces#ierror) object / array of objects.
 
@@ -19,3 +19,7 @@ When creating a record, the second argument can be either the record type or an 
 # Updated minimal dependencies
 
 MobX is still a peer dependency, but version 3 is the minimal requirement. `mobx-collection-store` is now a regular dependency and the minimal required version is 2.
+
+# Record snapshot format
+
+The record snapshots are in a different format. If you used them only to serialize/deserialize data everything will continue to work as expected.
