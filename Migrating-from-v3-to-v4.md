@@ -10,6 +10,8 @@ In v3, some of the network request would throw with n Error object, and other wo
 
 In v4, all network requests that failed (either because of network errors or JSON API errors) will throw with the [`Response`](Response) object with the `error` property. Depending on the error, the property will contain the `Error` object or an [`JSON API error`](Interfaces#ierror) object / array of objects.
 
-# Record `type` not exposed as a regular record property anymore (WIP)
+# Record `type` and `id` not exposed as a regular record properties anymore
 
-JSON API spec doesn't prevent a `type` property inside of `attributes` or `relationships` and therefore a collision could happen. In v4, the record type will be available as a [`getRecordType()`](Record#getrecordtype) method
+JSON API spec doesn't prevent a `type` or `id` property inside of `attributes` or `relationships` and therefore a collision could happen. In v4, the record type and id will be available as [`getRecordType()`](Record#getrecordtype) and [`getRecordId()`](Record#getrecordid) methods.
+
+When creating a record, the second argument can be either the record type or an object with `type` and `id` properties.
