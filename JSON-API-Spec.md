@@ -1,14 +1,17 @@
 Based on the official v1.0 [specification](http://jsonapi.org/format/), all the features should be implemented. If something is missing or not behaving correctly, feel free to [open an issue](https://github.com/infinum/mobx-jsonapi-store/issues/new).
 
-# v3 limitations
+# v4 limitations
 
-The following limitations are adressed in the [v4 beta](Migrating-from-v3-to-v4):
-* `attributes` shouldn't contain a `type` or `id` if they're different from the record type or id
-* If a local record is referenced in another record, then persisted on the server (id changed), the reference will be lost
-
-Not adressed limitations:
 * `attributes` and `relationships` shouldn't use same properties
 * Possible collisions if `attributes` or `relationships` contain properties already used for internal [Record](Record) needs
+
+# v3 limitations
+
+Version 3 has the same limitations as version 4 and some additional:
+
+The following limitations are addressed in the [v4](Migrating-from-v3-to-v4):
+* `attributes` shouldn't contain a `type` or `id` if they're different from the record type or id
+* If a local record is referenced in another record, then persisted on the server (id changed), the reference will be lost
 
 # [Content Negotiation](http://jsonapi.org/format/#content-negotiation)
 
