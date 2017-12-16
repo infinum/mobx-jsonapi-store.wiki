@@ -1,11 +1,13 @@
 Based on the official v1.0 [specification](http://jsonapi.org/format/), all the features should be implemented. If something is missing or not behaving correctly, feel free to [open an issue](https://github.com/infinum/mobx-jsonapi-store/issues/new).
 
-# v4 limitations
+# Limitations
+
+## v4 limitations
 
 * `attributes` and `relationships` shouldn't use same properties
 * Possible collisions if `attributes` or `relationships` contain properties already used for internal [Record](Record) needs
 
-# v3 limitations
+## v3 limitations
 
 Version 3 has the same limitations as version 4 and some additional:
 
