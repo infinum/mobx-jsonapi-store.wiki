@@ -168,6 +168,20 @@ Method used to do a bulk update on the model. It can receive a different model i
 
 **Note:** The update will skip the model id property and reserved internal properties.
 
+## getRecordId
+```typescript
+getRecordId(): number|string
+```
+
+Returns the model ID
+
+## getRecordType
+```typescript
+getRecordType(): number|string
+```
+
+Returns the model type
+
 ## toJS
 ```typescript
 toJS(): IDictionary
