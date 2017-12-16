@@ -64,7 +64,7 @@ In this example, we define that the Pet model has a reference to all Person mode
 To make things more complicated, we can define the following direct reference:
 
 ```javascript
-class Person extends Reference {}
+class Person extends Record {}
 Person.type = 'person';
 Person.refs = {
   parents: 'person',
