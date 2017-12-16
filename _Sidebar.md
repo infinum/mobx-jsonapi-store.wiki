@@ -16,3 +16,5 @@
   * [Record](Record)
   * [Response](Response)
   * [TypeScript interfaces](Interfaces)
+* Breaking changes
+  * [From v3 to v4](Migrating-from-v3-to-v4)
