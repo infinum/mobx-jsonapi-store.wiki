@@ -57,7 +57,27 @@ The function will receive a request method, request url, a body object and reque
 
 Depending on your `baseFetch` implementation, you might not need the `baseUrl`, `fetchReference` and `defaultHeaders` properties since they're consumed by the default `baseFetch` implementation.
 
+# transformRequest
+```typescript
+transformRequest(options: IStoreFetchOpts): IStoreFetchOpts
+```
+
+Can be used to modify the request before it's made. It is receiving a [IStoreFetchOpts](Interfaces#istorefetchopts) object, and it should also return an object with the same interface.
+
+Note: It is recommended not to modify the existing object but instead create a copy.
+
+# transformResponse
+```typescript
+transformResponse(response: IRawResponse): IRawResponse
+```
+
+Can be used to modify the response before it's parsed. It is receiving a [IRawResponse](Interfaces#irawresponse) object, and it should also return an object with the same interface.
+
+Note: It is recommended not to modify the existing object but instead create a copy.
+
 # storeFetch
+
+**NOTE: Deprecated in favor of [transformRequest](#transformrequest) and [transformResponse](#transformresponse).**
 
 If you need something network specific, but you need to rely on something from the store, you should override the `storeFetch` function
 
