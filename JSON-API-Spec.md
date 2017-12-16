@@ -21,7 +21,7 @@ The following limitations are addressed in the [v4](Migrating-from-v3-to-v4):
 * The lib is already setting the required headers, but you can also [extend/override them if needed](config#defaultheaders)
 
 ## [Server Responsibilities](http://jsonapi.org/format/#content-negotiation-servers)
-* If the server returns any HTTP status 400 or greater (including 406 and 415 mentioned in the spec), the request promise will resolve with a [`Response`](Response) object that has its `error` property set (message & HTTP status)
+* If the server returns any HTTP status 400 or greater (including 406 and 415 mentioned in the spec), the request promise will reject with a [`Response`](Response) object that has its `error` property set (message & HTTP status)
 
 # [Document Structure](http://jsonapi.org/format/#document-structure)
 
