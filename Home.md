@@ -26,14 +26,14 @@ For more, check out the [Getting started](Getting-started) guide.
 
 ## Installation
 
-To install, use `npm` or `yarn`. The lib has a peer dependency of `mobx` 2.7.0 or later (including MobX 3) and `mobx-collection-store`.
+To install, use `npm` or `yarn`. The lib has a peer dependency of `mobx` 3.0.0 or later.
 
 ```bash
-npm install mobx-jsonapi-store mobx-collection-store mobx --save
+npm install mobx-jsonapi-store mobx --save
 ```
 
 ```bash
-yarn add mobx-jsonapi-store mobx-collection-store mobx
+yarn add mobx-jsonapi-store mobx
 ```
 
 Since the lib is exposed as a set of CommonJS modules, you'll need something like [webpack](https://webpack.js.org/) or browserify in order to use it in the browser.
