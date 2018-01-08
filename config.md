@@ -37,6 +37,14 @@ config.defaultHeaders = {
 // Ready for some API calls
 ```
 
+# paramArrayType
+
+Some JSON API param formats are not strictly specified (like [filter](http://jsonapi.org/recommendations/#filtering)), while others might not always be implemented according to the spec. To work around this, the lib exposes the `paramArrayType` property in the config. It can be one of the four values exposed in the `ParamArrayType` enum:
+* `COMMA_SEPARATED` (default value) - filter[a]=1,2
+* `MULTIPLE_PARAMS` - filter[a]=1&filter[a]=2
+* `PARAM_ARRAY` - filter[a][]=1&filter[a][]=2
+* `OBJECT_PATH` - filter[a.0]=1&filter[a.1]=2
+
 # baseFetch
 
 If you want to use something other than the fetch API (e.g. jQuery, superagent, axios or anything else), you'll need to override the `baseFetch` method.
