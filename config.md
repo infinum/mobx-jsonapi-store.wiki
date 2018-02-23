@@ -37,6 +37,19 @@ config.defaultHeaders = {
 // Ready for some API calls
 ```
 
+# defaultFetchOptions
+If needed, you can define default options that are passed to the fetch method. Keep in mind that the body, headers and method properties will be overridden.
+
+```javascript
+import {config} from 'mobx-jsonapi-store';
+
+config.defaultFetchOptions = {
+  credentials: 'same-origin',
+};
+
+// Ready for some API calls
+```
+
 # paramArrayType
 
 Some JSON API param formats are not strictly specified (like [filter](http://jsonapi.org/recommendations/#filtering)), while others might not always be implemented according to the spec. To work around this, the lib exposes the `paramArrayType` property in the config. It can be one of the four values exposed in the `ParamArrayType` enum:
