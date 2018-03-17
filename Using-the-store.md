@@ -55,7 +55,7 @@ console.log(collection.find('person'));
 collection.remove('person', 1);
 
 // Remove all models of a certain type
-collection.remove('person');
+collection.removeAll('person');
 
 // Empty the collection
 collection.reset();
